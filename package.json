@@ -1,0 +1,8 @@
+{
+  "name": "indian-train-simulator",
+  "version": "1.0.0",
+  "description": "Online 3D Indian Railways simulator (Three.js + Socket.IO)",
+  "main": "server/server.js",
+  "scripts": { "start": "node server/server.js" },
+  "dependencies": { "express": "^4.19.2", "jquery": "^3.7.1", "socket.io": "^4.7.5", "three": "^0.160.0" }
+}

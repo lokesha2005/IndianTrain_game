@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Indian Railways – 3D Train Simulator</title>
+<link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/game-ui.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js"}}</script>
+</head><body>
+<canvas id="gl"></canvas>
+<div id="menu"><div class="card">
+  <h1>🚆 INDIAN RAILWAYS <span>3D Simulator</span></h1>
+  <label>Driver name<input id="name" maxlength="16" value="Driver"></label>
+  <div class="row">
+    <label>Locomotive / Train<select id="train"></select></label>
+    <label>Route<select id="route"></select></label>
+  </div>
+  <div class="row">
+    <label>Weather<select id="weather"><option value="sunny">Sunny</option><option value="sunset">Sunset</option><option value="rain">Rain</option><option value="fog">Fog</option><option value="storm">Thunderstorm</option><option value="night">Night</option></select></label>
+    <label>Volume<input id="vol" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+  </div>
+  <div id="rake"></div>
+  <div class="row tabs"><button id="bSingle" class="on">Single Player</button><button id="bMulti">Online Multiplayer</button></div>
+  <div id="mp" hidden>
+    <div class="row"><label>Room code (blank = create new)<input id="room" maxlength="6"></label>
+    <label class="chk"><input type="checkbox" id="pub" checked> Public room</label></div>
+    <div id="rooms">Public rooms: …</div>
+  </div>
+  <div id="err"></div>
+  <button id="start" class="go">START DRIVING</button>
+  <details><summary>How to play</summary><p>
+  <b>W/↑</b> throttle up · <b>S/↓</b> throttle down · <b>B</b> brake · <b>Space</b> emergency brake · <b>H</b> horn · <b>L</b> headlights · <b>C</b> camera · <b>M</b> mute · <b>P</b> pause · <b>F</b> fullscreen.
+  Free camera: drag mouse / A·D to orbit, wheel to zoom. Obey the speed limit and signals (red = stop; the train is held automatically). Halt inside the platform zone at each station.
+  Mobile: use the throttle slider and on-screen buttons.</p></details>
+</div></div>
+
+<div id="hud" hidden>
+  <div id="top"><div><small>FROM → NEXT</small><b id="nextSt">–</b></div><div><small>DISTANCE LEFT</small><b id="left">–</b></div><div><small>TIME</small><b id="clock">–</b></div><div><small>CAMERA</small><b id="camName">–</b></div></div>
+  <div id="toast"></div>
+  <div id="dash">
+    <div class="gauge"><b id="spd">0</b><small>km/h</small><div class="lim">LIMIT <b id="lim">80</b></div></div>
+    <div class="col">
+      <div>THROTTLE <b id="thr">0</b>/8 <div class="bar"><i id="thrBar"></i></div></div>
+      <div>BRAKE PIPE <b id="bp">5.0</b> kg/cm² <div class="bar"><i id="bpBar"></i></div></div>
+      <div>TRACTION <b id="tr">0</b> kN</div>
+    </div>
+    <div class="col"><div id="sigBox"><span id="lamp"></span> <b id="sigTxt">No signal</b> <small id="sigD"></small></div><div id="warn"></div></div>
+  </div>
+  <canvas id="mini" width="320" height="40"></canvas>
+  <div id="btns"><button id="hornB">HORN</button><button id="lightB">LIGHTS</button><button id="camB">CAMERA</button><button id="brkB">BRAKE</button><button id="emgB">EMERGENCY</button><button id="muteB">MUTE</button></div>
+  <input id="thrSlider" type="range" min="0" max="8" step="1" value="0" orient="vertical">
+  <div id="players"></div>
+  <div id="chat" hidden><div id="log"></div><input id="msg" maxlength="200" placeholder="Chat – Enter to send"></div>
+</div>
+<div id="pause" hidden>PAUSED – press P</div>
+
+<script src="/vendor/jquery/jquery.min.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="/js/main.js"></script>
+</body></html>
